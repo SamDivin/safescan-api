@@ -1,0 +1,4 @@
+name: Verify
+on: [push, pull_request]
+permissions:
+  contents: read
