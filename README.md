@@ -34,3 +34,21 @@ flowchart LR
   D --> E[Reject crashes / unrelated failures]
   E --> F[Record artifact + restore hardened target]
 ```
+
+## Executed mutation proof
+
+**Six selected mutants killed out of six.** Each mutant produces exactly one expected failed test; the five unrelated control tests remain green. A crashed runner, missing report or unrelated failure does not count as a successful detection.
+
+The mutation command uses seven test processes and **42 case executions**: the six-test baseline plus the same suite under each control removal. Six failures are deliberate evidence, not hidden regressions. These selected mutations are not a whole-codebase mutation score or production security certification.
+
+## Run locally
+
+```sh
+npm ci
+npm test
+npm run test:security
+npm run build
+npm start
+# http://localhost:4034/apps/safescan-api/
+```
+
