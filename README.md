@@ -52,3 +52,22 @@ npm start
 # http://localhost:4034/apps/safescan-api/
 ```
 
+The web workbench reads the actual mutation artifact and can execute fresh live probes against a hardened ephemeral local fixture. It never accepts an external target URL, never exposes a fixture token, and cannot disable production protections. The mutation seam is an explicit factory option used by the test harness; the mounted service does not read a disabling environment variable.
+
+## Engineering decisions
+
+- Authenticate against a pinned HS256 algorithm, constant-time signature comparison, issuer/audience and bounded time claims—not decoded claims alone.
+- Bound parsing before strict schema validation; reject unsafe nested keys and excessive recursion depth.
+- Do not trust caller-supplied forwarding headers as limiter identity in the fixture.
+- Assert the **specific expected test failure**, not merely a nonzero child-process status.
+- Separate interactive hardened probes from offline negative-control mutation runs.
+
+[Architecture decision](docs/ADR-001-negative-controls.md) · [Executed verification](docs/TEST_EVIDENCE.md).
+
+## Scope and non-goals
+
+The fixture contains no real financial data or external account. Its in-process limiter is not a distributed rate-limit system; its hand-implemented small HS256 contract is not a complete OAuth/OIDC identity platform. No request-smuggling, distributed DoS, dependency exploit, production IdP or independent penetration-test certification is claimed. Test only systems you own or are authorized to assess.
+
+## Project context
+
+Part of my retrospective Engineering Progression portfolio. October 2024 is a curriculum position, not a claim of historical implementation. Planned **public** personal repository `SamDivin/safescan-api`; publication awaits authentication. Supplied CI is not a fake success badge. Detailed deployment limits remain in the operations guide.
