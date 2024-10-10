@@ -203,3 +203,72 @@ export default function Page() {
                 <br />
                 for a reason.
               </h2>
+              <p>
+                The test runner confirms exactly one expected assertion fails
+                for each deliberate control removal. A crash, missing test
+                report or unrelated failure does not count as a killed mutant.
+              </p>
+              <div className="code">
+                npm ci{"\n"}npm test{"\n"}npm run test:security
+              </div>
+              <p>
+                Mutation switches exist only in the fixture factory/test
+                harness. There is no web endpoint or production environment
+                switch that disables a guard.
+              </p>
+            </section>
+            <section className="card">
+              <div className="card-head">
+                <h3>The mutation ledger.</h3>
+              </div>
+              {report?.mutation ? (
+                <>
+                  <div className="table-wrap">
+                    <table>
+                      <caption>
+                        Recorded baseline and deliberate mutants
+                      </caption>
+                      <thead>
+                        <tr>
+                          <th>Disabled</th>
+                          <th>Pass</th>
+                          <th>Expected fail</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {report.mutation.results.map((r: any) => (
+                          <tr key={r.disabled}>
+                            <td>{r.disabled}</td>
+                            <td>{r.passed}</td>
+                            <td>{r.failed}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  <div className="controls">
+                    <Download
+                      value={report.mutation}
+                      name="safescan-mutation-proof.json"
+                      label="Export mutation proof"
+                    />
+                  </div>
+                </>
+              ) : (
+                <p>Run the mutation command to create the evidence artifact.</p>
+              )}
+              <p className="section-note">
+                Six selected mutations, 42 test-case executions. Six failures
+                are deliberate proof—not six unhandled regressions.
+              </p>
+            </section>
+          </div>
+        </div>
+      </main>
+      <footer>
+        <span>SAFESCAN API / SAM DIVIN</span>
+        <span>Specific controls. Reproducible attacks. Honest scope.</span>
+      </footer>
+    </>
+  );
+}
