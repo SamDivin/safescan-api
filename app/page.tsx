@@ -135,3 +135,71 @@ export default function Page() {
           ))}
         </div>
         <div className="flow" aria-label="Verification pipeline">
+          <span>01 / Hardened baseline</span>
+          <b>→</b>
+          <span>02 / Disable one control</span>
+          <b>→</b>
+          <span>03 / Expect one failure</span>
+          <b>→</b>
+          <span>04 / Restore + record</span>
+        </div>
+        {notice && (
+          <p className="notice" role="status">
+            {notice}
+          </p>
+        )}
+        <div className="grid wide-grid">
+          <section className="card" id="controls">
+            <div className="card-head">
+              <div>
+                <p className="eyebrow">THE DEFENSE CONTRACTS</p>
+                <h2>Six guards. Six alarms.</h2>
+              </div>
+              <button
+                className="primary"
+                style={{ width: "auto", margin: 0 }}
+                disabled={busy}
+                onClick={() => void probe()}
+              >
+                Run live probes ↗
+              </button>
+            </div>
+            <div className="check-grid">
+              {Object.entries(descriptions).map(([control, [title, copy]]) => {
+                const live = results.find((r) => r.control === control),
+                  proof = report?.mutation?.results.find(
+                    (r: any) => r.disabled === control,
+                  );
+                return (
+                  <article className="control-card" key={control}>
+                    <p className="eyebrow">{control.replaceAll("_", " / ")}</p>
+                    <h3>{title}</h3>
+                    <p>{copy}</p>
+                    <span className="badge">
+                      {proof?.verified
+                        ? "DISABLED MUTANT CAUGHT"
+                        : "MUTATION NOT RECORDED"}
+                    </span>
+                    <div className="result">
+                      <span>LIVE PROBE</span>
+                      <strong>
+                        {live
+                          ? live.pass
+                            ? "BLOCKED · HTTP " + live.actual
+                            : "UNEXPECTED · " + live.actual
+                          : "NOT RUN"}
+                      </strong>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+          <div>
+            <section className="card evidence" id="evidence">
+              <p className="eyebrow">EVIDENCE, NOT DECORATION</p>
+              <h2>
+                The test fails
+                <br />
+                for a reason.
+              </h2>
