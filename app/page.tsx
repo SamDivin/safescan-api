@@ -66,3 +66,72 @@ export default function Page() {
     <>
       <a className="skip" href="#main">
         Skip to security workbench
+      </a>
+      <header className="bar">
+        <a className="wordmark" href="/apps/safescan-api/">
+          <span className="logo">↗</span>SafeScan API
+          <span className="tag">Trust the test, not the checkbox</span>
+        </a>
+        <nav className="standalone-bar" aria-label="Page navigation">
+          <a href="#controls">Controls</a>
+          <a href="#evidence">Mutation proof</a>
+        </nav>
+      </header>
+      <main className="workspace" id="main">
+        <div className="workspace-label">
+          <span>SAM DIVIN / SECURITY ENGINEERING</span>
+          <span>
+            OWNED FIXTURE ONLY <i />
+          </span>
+        </div>
+        <div className="hero-row">
+          <div>
+            <p className="eyebrow">
+              A SECURITY TEST SHOULD NOTICE WHEN SECURITY DISAPPEARS
+            </p>
+            <h1>
+              Break the guard.
+              <br />
+              Prove the alarm.
+            </h1>
+            <p className="lead">
+              A green suite means little if it still passes with a protection
+              switched off. SafeScan verifies the baseline, removes one guard at
+              a time, and checks that the right test fails.
+            </p>
+          </div>
+          <div className="hero-side">
+            <span className="badge">ADVERSARIAL VERIFICATION / TYPESCRIPT</span>
+            <p style={{ marginTop: 14 }}>
+              A deliberately small local target. Not a vulnerability scanner,
+              penetration-test certification or production-wide mutation score.
+            </p>
+          </div>
+        </div>
+        <div className="stats">
+          {[
+            [
+              "Controls under test",
+              "06",
+              "Focused, independently disabled guards",
+            ],
+            [
+              "Deliberate mutants killed",
+              report?.mutation?.mutants_killed ?? "—",
+              "Artifact from the executed test command",
+            ],
+            [
+              "Unexpected failures",
+              report?.mutation?.baseline_pass ? "00" : "—",
+              "Healthy baseline before each mutation",
+            ],
+            ["External scan targets", "00", "No arbitrary URL or SSRF surface"],
+          ].map(([label, value, note]) => (
+            <div className="stat" key={label}>
+              <span>{label}</span>
+              <strong>{value}</strong>
+              <small>{note}</small>
+            </div>
+          ))}
+        </div>
+        <div className="flow" aria-label="Verification pipeline">
