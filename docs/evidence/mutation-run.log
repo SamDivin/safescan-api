@@ -1,2 +1,11 @@
 
 > safescan-api@1.0.0 test:security
+> node scripts/mutation-proof.mjs
+
+BASELINE PASS — 6 pass / 0 fail
+KILLED JWT — 5 pass / 1 fail
+KILLED CSRF — 5 pass / 1 fail
+KILLED BODY_LIMIT — 5 pass / 1 fail
+KILLED PROTOTYPE — 5 pass / 1 fail
+KILLED RATE_LIMIT — 5 pass / 1 fail
+KILLED SCHEMA — 5 pass / 1 fail
