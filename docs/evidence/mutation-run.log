@@ -1,2 +1,5 @@
 
 > safescan-api@1.0.0 test:security
+> node scripts/mutation-proof.mjs
+
+BASELINE PASS — 6 pass / 0 fail
