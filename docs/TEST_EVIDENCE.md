@@ -13,3 +13,9 @@
 - Three standalone npm ci/typecheck/Next.js 16.5.0 production exports passed with each repository's own lockfile/dependencies. No reliance on an ancestor node_modules is needed for the measured HandoverKit run.
 - Chromium: **17/17 checks**, zero page exceptions and zero CSP errors. All three apps fit 360px with no clipped headings. The aggregate report covers the full quarter, not 17 tests for this individual app.
 - Automated axe A/AA scans report zero violations for the tested desktop states. This is not complete WCAG conformance, a screen-reader audit or native accessibility certification.
+- **37/37 HTTP checks** (root + all 36 apps); **4/4 LRU/socket regressions**, including MenuFlow eviction/remount/broadcast.
+- Root/three app/native Node advisory snapshots report zero known findings when checked. Pattern/link checks are additional hygiene, not independent security certification.
+
+## Remaining acceptance gates
+
+Native hardware-backed storage/biometric/device sync, executed Docker/Compose, fresh-human onboarding, production identity, TLS/secrets, reviewed migrations/runtime privileges, backups/recovery/retention and independent security/load review remain open as applicable. No remote publication or CI success is claimed.
