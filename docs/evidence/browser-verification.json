@@ -1,0 +1,85 @@
+{
+  "checks": [
+    {
+      "name": "SafeScan actual live probes return six specific denials",
+      "pass": true
+    },
+    {
+      "name": "SafeScan UI reads actual six-mutant negative-control artifact",
+      "pass": true
+    },
+    {
+      "name": "safescan-api at 360px: no page overflow or clipped headings",
+      "pass": true,
+      "width": 360,
+      "clipped": []
+    },
+    {
+      "name": "Actual network-offline save commits to local SQLite without a server request",
+      "pass": true
+    },
+    {
+      "name": "Browser persisted bytes are actual SQLite, with no note plaintext and a nonextractable WebCrypto key",
+      "pass": true,
+      "plaintext_present": false,
+      "nonextractable": true,
+      "sqlite_header": "SQLite format 3"
+    },
+    {
+      "name": "Independent authenticated second device creates the competing server revision",
+      "pass": true
+    },
+    {
+      "name": "Reconnect produces an explicit conflict rather than silently overwriting the second device",
+      "pass": true
+    },
+    {
+      "name": "Keep-mine creates a new sequence and exactly one later server revision",
+      "pass": true
+    },
+    {
+      "name": "Encrypted outbox history survives browser reload and reconnect",
+      "pass": true
+    },
+    {
+      "name": "fieldsync-mobile at 360px: no page overflow or clipped headings",
+      "pass": true,
+      "width": 360,
+      "clipped": []
+    },
+    {
+      "name": "Valid other-officer token cannot see the first officer record or receipts",
+      "pass": true
+    },
+    {
+      "name": "HandoverKit browser exercises actual bound reference health API",
+      "pass": true
+    },
+    {
+      "name": "HandoverKit renders actual fixed-allowlisted engineering documents",
+      "pass": true
+    },
+    {
+      "name": "Clean onboarding artifact reports a passing isolated source run below ten minutes",
+      "pass": true,
+      "elapsed_seconds": 38.747
+    },
+    {
+      "name": "Downloaded OpenAPI describes the three actual reference operations",
+      "pass": true
+    },
+    {
+      "name": "handoverkit at 360px: no page overflow or clipped headings",
+      "pass": true,
+      "width": 360,
+      "clipped": []
+    },
+    {
+      "name": "Workbench embeds HandoverKit and lists all 36 projects",
+      "pass": true
+    }
+  ],
+  "pageErrors": [],
+  "cspErrors": [],
+  "pass": true
+}
