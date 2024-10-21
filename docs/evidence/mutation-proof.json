@@ -1,0 +1,85 @@
+{
+  "scope": "Six deliberate local fixture-control mutations, not arbitrary mutation-score or production security certification",
+  "baseline_pass": true,
+  "mutants_killed": 6,
+  "mutants_total": 6,
+  "test_processes": 7,
+  "assertion_case_executions": 42,
+  "results": [
+    {
+      "disabled": "none",
+      "test_count": 6,
+      "passed": 6,
+      "failed": 0,
+      "expected_failure": null,
+      "failed_assertions": [],
+      "verified": true
+    },
+    {
+      "disabled": "JWT",
+      "test_count": 6,
+      "passed": 5,
+      "failed": 1,
+      "expected_failure": "JWT",
+      "failed_assertions": [
+        "JWT rejects forged signatures, unsigned algorithms and expired/wrong-audience claims"
+      ],
+      "verified": true
+    },
+    {
+      "disabled": "CSRF",
+      "test_count": 6,
+      "passed": 5,
+      "failed": 1,
+      "expected_failure": "CSRF",
+      "failed_assertions": [
+        "CSRF rejects cross-origin cookie mutations and missing intent headers"
+      ],
+      "verified": true
+    },
+    {
+      "disabled": "BODY_LIMIT",
+      "test_count": 6,
+      "passed": 5,
+      "failed": 1,
+      "expected_failure": "BODY_LIMIT",
+      "failed_assertions": [
+        "BODY_LIMIT rejects an oversized JSON bomb before business logic"
+      ],
+      "verified": true
+    },
+    {
+      "disabled": "PROTOTYPE",
+      "test_count": 6,
+      "passed": 5,
+      "failed": 1,
+      "expected_failure": "PROTOTYPE",
+      "failed_assertions": [
+        "PROTOTYPE rejects nested prototype/constructor keys without mutating global prototypes"
+      ],
+      "verified": true
+    },
+    {
+      "disabled": "RATE_LIMIT",
+      "test_count": 6,
+      "passed": 5,
+      "failed": 1,
+      "expected_failure": "RATE_LIMIT",
+      "failed_assertions": [
+        "RATE_LIMIT blocks a burst even with rotating spoofed proxy headers"
+      ],
+      "verified": true
+    },
+    {
+      "disabled": "SCHEMA",
+      "test_count": 6,
+      "passed": 5,
+      "failed": 1,
+      "expected_failure": "SCHEMA",
+      "failed_assertions": [
+        "SCHEMA rejects extra authority fields, invalid amounts and malformed shapes"
+      ],
+      "verified": true
+    }
+  ]
+}
