@@ -1,0 +1,35 @@
+{
+  "results": [
+    {
+      "slug": "safescan-api",
+      "tool": {
+        "name": "axe-core",
+        "version": "4.13.0"
+      },
+      "violations": [],
+      "incomplete": 2,
+      "passes": 21
+    },
+    {
+      "slug": "fieldsync-mobile",
+      "tool": {
+        "name": "axe-core",
+        "version": "4.13.0"
+      },
+      "violations": [],
+      "incomplete": 0,
+      "passes": 24
+    },
+    {
+      "slug": "handoverkit",
+      "tool": {
+        "name": "axe-core",
+        "version": "4.13.0"
+      },
+      "violations": [],
+      "incomplete": 2,
+      "passes": 22
+    }
+  ],
+  "scope": "Automated desktop-state A/AA scan, not full conformance or assistive-technology review"
+}
