@@ -8,3 +8,8 @@
 - Browser live probes hit only a fresh local owned fixture and show the actual HTTP denials; evidence export contains the executed matrix. No arbitrary external URL or guard-disable endpoint is exposed.
 
 ## Quarter-wide regression boundary
+
+- 38 ordinary local cases + nine PostgreSQL API cases = **47 successful regular case executions**. SafeScan's 42-execution negative-control matrix is reported separately; its six deliberate failures are not labelled ordinary passes. Additional onboarding/security reruns are not inflated into unique cases.
+- Three standalone npm ci/typecheck/Next.js 16.5.0 production exports passed with each repository's own lockfile/dependencies. No reliance on an ancestor node_modules is needed for the measured HandoverKit run.
+- Chromium: **17/17 checks**, zero page exceptions and zero CSP errors. All three apps fit 360px with no clipped headings. The aggregate report covers the full quarter, not 17 tests for this individual app.
+- Automated axe A/AA scans report zero violations for the tested desktop states. This is not complete WCAG conformance, a screen-reader audit or native accessibility certification.
