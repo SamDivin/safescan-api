@@ -43,3 +43,26 @@ for (const mutant of [null, ...controls]) {
       .flatMap((t) => t.assertionResults)
       .filter((t) => t.status === "failed")
       .map((t) => t.title);
+  const pass = mutant
+    ? r.status === 1 &&
+      result.numTotalTests === 6 &&
+      result.numPassedTests === 5 &&
+      result.numFailedTests === 1 &&
+      failures.length === 1 &&
+      failures[0].startsWith(mutant + " ")
+    : r.status === 0 && result.numPassedTests === 6;
+  if (!pass)
+    throw Error(
+      "Unexpected mutation result " +
+        JSON.stringify({ mutant, status: r.status, failures }),
+    );
+  rows.push({
+    disabled: mutant ?? "none",
+    test_count: result.numTotalTests,
+    passed: result.numPassedTests,
+    failed: result.numFailedTests,
+    expected_failure: mutant ?? null,
+    failed_assertions: failures,
+    verified: true,
+  });
+  console.log(
