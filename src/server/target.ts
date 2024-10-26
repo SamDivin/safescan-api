@@ -43,3 +43,49 @@ export function createTarget(
       iss: "safescan-fixture",
       aud: "receipt-api",
       exp: Math.floor(now() / 1000) + 300,
+      nbf: Math.floor(now() / 1000) - 1,
+    });
+  app.use((req, res, next) => {
+    const key = req.ip ?? "local",
+      time = now();
+    let b = buckets.get(key);
+    if (!b || b.until <= time) {
+      b = { count: 0, until: time + 60000 };
+      buckets.set(key, b);
+    }
+    if (options.disable !== "RATE_LIMIT" && ++b.count > 5) {
+      res.set("Retry-After", String(Math.ceil((b.until - time) / 1000)));
+      res.status(429).json({ error: "RATE_LIMITED" });
+      return;
+    }
+    next();
+  });
+  app.use(
+    express.json({
+      limit: options.disable === "BODY_LIMIT" ? "1mb" : "8kb",
+      strict: true,
+    }),
+  );
+  function verify(raw: string) {
+    if (raw.length > 4096) throw Error();
+    const parts = raw.split(".");
+    if (parts.length !== 3) throw Error();
+    const h = JSON.parse(Buffer.from(parts[0], "base64url").toString()),
+      p = JSON.parse(Buffer.from(parts[1], "base64url").toString());
+    if (h.alg !== "HS256" || h.typ !== "JWT") throw Error();
+    const expected = crypto
+        .createHmac("sha256", secret)
+        .update(parts[0] + "." + parts[1])
+        .digest(),
+      actual = Buffer.from(parts[2], "base64url");
+    if (
+      actual.length !== expected.length ||
+      !crypto.timingSafeEqual(actual, expected)
+    )
+      throw Error();
+    const sec = Math.floor(now() / 1000);
+    if (
+      p.iss !== "safescan-fixture" ||
+      p.aud !== "receipt-api" ||
+      typeof p.sub !== "string" ||
+      !p.sub ||
