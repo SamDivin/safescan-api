@@ -33,3 +33,39 @@ export async function liveProbes() {
     if (name === "PROTOTYPE")
       response = await request(t.app)
         .post("/receipts")
+        .set("Authorization", "Bearer " + t.token())
+        .set("Content-Type", "application/json")
+        .send('{"amount":1,"details":{"__proto__":{"admin":true}}}');
+    if (name === "SCHEMA")
+      response = await request(t.app)
+        .post("/receipts")
+        .set("Authorization", "Bearer " + t.token())
+        .send({ amount: 1, owner: "admin" });
+    if (name === "RATE_LIMIT") {
+      for (let i = 0; i < 5; i++)
+        await request(t.app)
+          .post("/receipts")
+          .set("Authorization", "Bearer " + t.token())
+          .send({ amount: 1 });
+      response = await request(t.app)
+        .post("/receipts")
+        .set("Authorization", "Bearer " + t.token())
+        .send({ amount: 1 });
+    }
+    const expected = {
+      JWT: 401,
+      CSRF: 403,
+      BODY_LIMIT: 413,
+      PROTOTYPE: 400,
+      RATE_LIMIT: 429,
+      SCHEMA: 400,
+    }[name];
+    rows.push({
+      control: name,
+      expected,
+      actual: response!.status,
+      pass: response!.status === expected,
+    });
+  }
+  return rows;
+}
