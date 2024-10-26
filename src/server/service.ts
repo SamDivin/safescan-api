@@ -69,3 +69,39 @@ export async function liveProbes() {
   }
   return rows;
 }
+export async function createService() {
+  const app = express(),
+    buckets = new Map<string, { until: number; count: number }>();
+  app.use(express.json({ limit: "2kb" }));
+  app.get("/api/health", (_q, r) =>
+    r.json({ service: "safescan-api", status: "ok" }),
+  );
+  app.get("/api/report", (_q, r) => {
+    const file = path.join(root, "docs/evidence/mutation-proof.json");
+    r.json({
+      controls,
+      mutation: fs.existsSync(file)
+        ? JSON.parse(fs.readFileSync(file, "utf8"))
+        : null,
+      scope: "Local owned fixture only; no arbitrary URLs or external targets",
+    });
+  });
+  app.post("/api/probe", async (q, r, next) => {
+    const origin = q.get("origin");
+    if (
+      (origin &&
+        origin !==
+          (q.get("X-Forwarded-Proto") ?? q.protocol) + "://" + q.get("host")) ||
+      q.get("X-Requested-With") !== "progression"
+    ) {
+      r.status(403).json({ error: "ORIGIN_OR_CSRF_REJECTED" });
+      return;
+    }
+    if (
+      !q.body ||
+      Array.isArray(q.body) ||
+      typeof q.body !== "object" ||
+      Object.keys(q.body).length
+    ) {
+      r.status(400).json({ error: "FIXED_LOCAL_TARGET_ONLY" });
+      return;
