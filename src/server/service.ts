@@ -105,3 +105,39 @@ export async function createService() {
     ) {
       r.status(400).json({ error: "FIXED_LOCAL_TARGET_ONLY" });
       return;
+    }
+    const ip = q.ip ?? "local",
+      time = Date.now();
+    let b = buckets.get(ip);
+    if (!b || b.until < time) {
+      b = { count: 0, until: time + 60000 };
+      buckets.set(ip, b);
+    }
+    if (++b.count > 5) {
+      r.status(429).json({ error: "PROBE_RATE_LIMIT" });
+      return;
+    }
+    try {
+      r.json({
+        results: await liveProbes(),
+        target: "ephemeral local fixture",
+        external_requests: 0,
+      });
+    } catch (e) {
+      next(e);
+    }
+  });
+  mountStatic(app, root);
+  app.use(
+    (
+      e: any,
+      _q: express.Request,
+      r: express.Response,
+      _n: express.NextFunction,
+    ) =>
+      r
+        .status(e.type === "entity.too.large" ? 413 : 500)
+        .json({ error: "REQUEST_REJECTED" }),
+  );
+  return { app, dispose: async () => {} };
+}
