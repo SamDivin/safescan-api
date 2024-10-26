@@ -12,3 +12,10 @@ export function mountStatic(app: Express, root: string) {
       .filter((m) => m[1])
       .map(
         (m) =>
+          "'sha256-" +
+          crypto.createHash("sha256").update(m[1]).digest("base64") +
+          "'",
+      );
+    res.set("X-Content-Type-Options", "nosniff");
+    res.set("Referrer-Policy", "same-origin");
+    res.set(
