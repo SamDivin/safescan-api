@@ -20,3 +20,26 @@ for (const mutant of [null, ...controls]) {
   const r = spawnSync(
     "npm",
     [
+      "exec",
+      "--",
+      "vitest",
+      "run",
+      "tests/security.test.ts",
+      "--maxWorkers=1",
+      "--reporter=json",
+      "--outputFile=" + file,
+    ],
+    { env, encoding: "utf8", timeout: 60000 },
+  );
+  if (
+    r.error ||
+    r.signal ||
+    !Number.isInteger(r.status) ||
+    !fs.existsSync(file)
+  )
+    throw Error("Runner failed: " + String(r.error ?? r.stderr));
+  const result = JSON.parse(fs.readFileSync(file, "utf8")),
+    failures = result.testResults
+      .flatMap((t) => t.assertionResults)
+      .filter((t) => t.status === "failed")
+      .map((t) => t.title);
