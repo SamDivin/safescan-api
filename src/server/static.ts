@@ -12,3 +12,17 @@ export function mountStatic(app: Express, root: string) {
       .filter((m) => m[1])
       .map(
         (m) =>
+          "'sha256-" +
+          crypto.createHash("sha256").update(m[1]).digest("base64") +
+          "'",
+      );
+    res.set("X-Content-Type-Options", "nosniff");
+    res.set("Referrer-Policy", "same-origin");
+    res.set(
+      "Content-Security-Policy",
+      `default-src 'self';script-src 'self' ${hashes.join(" ")};style-src 'self' 'unsafe-inline';img-src 'self' data:;font-src 'self';connect-src 'self';worker-src 'self' blob:;frame-ancestors 'self';object-src 'none';base-uri 'self'`,
+    );
+    next();
+  });
+  app.use(express.static(dir));
+}
