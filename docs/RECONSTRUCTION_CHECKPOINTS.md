@@ -83,3 +83,7 @@ Generated retrospective labels, not contemporaneous work reports. Intermediate t
 - 79: 2024-10-25T14:52:21+02:00 — generated curriculum checkpoint
 - 80: 2024-10-25T15:13:30+02:00 — generated curriculum checkpoint
 - 81: 2024-10-26T09:22:07+02:00 — generated curriculum checkpoint
+- 82: 2024-10-26T09:30:39+02:00 — generated curriculum checkpoint
+- 83: 2024-10-26T09:51:40+02:00 — generated curriculum checkpoint
+- 84: 2024-10-26T09:56:40+02:00 — generated curriculum checkpoint
+- 85: 2024-10-26T09:59:59+02:00 — generated curriculum checkpoint
