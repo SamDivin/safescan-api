@@ -89,3 +89,49 @@ export function createTarget(
       p.aud !== "receipt-api" ||
       typeof p.sub !== "string" ||
       !p.sub ||
+      !Number.isSafeInteger(p.exp) ||
+      p.exp <= sec ||
+      (p.nbf !== undefined && (!Number.isSafeInteger(p.nbf) || p.nbf > sec))
+    )
+      throw Error();
+    return p.sub;
+  }
+  app.use((req, res, next) => {
+    const bearer = req.get("authorization")?.match(/^Bearer (\S+)$/)?.[1],
+      cookie = req
+        .get("cookie")
+        ?.split(";")
+        .map((s) => s.trim())
+        .find((s) => s.startsWith("fixture_session="))
+        ?.slice(16);
+    if (options.disable === "JWT") {
+      res.locals.actor = "mutated";
+      next();
+      return;
+    }
+    try {
+      res.locals.actor = verify(bearer ?? cookie ?? "");
+      next();
+    } catch {
+      res.status(401).json({ error: "INVALID_TOKEN" });
+    }
+  });
+  app.use((req, res, next) => {
+    if (options.disable !== "CSRF") {
+      const origin = req.get("origin"),
+        expected = req.protocol + "://" + req.get("host");
+      if (origin && origin !== expected) {
+        res.status(403).json({ error: "ORIGIN_REJECTED" });
+        return;
+      }
+      if (
+        !req.get("authorization") &&
+        req.get("X-Requested-With") !== "safescan"
+      ) {
+        res.status(403).json({ error: "CSRF_HEADER_REQUIRED" });
+        return;
+      }
+    }
+    next();
+  });
+  function unsafe(v: unknown, depth = 0): boolean {
