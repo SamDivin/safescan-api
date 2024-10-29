@@ -28,3 +28,18 @@ it("public probe endpoint rejects cross-origin/missing-intent calls and does not
     expect(
       (
         await request(s.app)
+          .post("/api/probe")
+          .set("X-Requested-With", "progression")
+          .send({ target: "https://example.com" })
+      ).status,
+    ).toBe(400);
+    const r = await request(s.app)
+      .post("/api/probe")
+      .set("X-Requested-With", "progression")
+      .send({});
+    expect(r.body.external_requests).toBe(0);
+    expect(r.body.target).toBe("ephemeral local fixture");
+  } finally {
+    await s.dispose();
+  }
+});
