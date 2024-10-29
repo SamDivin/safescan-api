@@ -13,3 +13,18 @@ it("public probe endpoint rejects cross-origin/missing-intent calls and does not
       (
         await request(s.app)
           .post("/api/probe")
+          .send({ target: "https://example.com" })
+      ).status,
+    ).toBe(403);
+    expect(
+      (
+        await request(s.app)
+          .post("/api/probe")
+          .set("X-Requested-With", "progression")
+          .set("Origin", "https://attacker.example")
+          .send({})
+      ).status,
+    ).toBe(403);
+    expect(
+      (
+        await request(s.app)
