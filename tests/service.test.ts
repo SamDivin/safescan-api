@@ -43,3 +43,18 @@ it("public probe endpoint rejects cross-origin/missing-intent calls and does not
     await s.dispose();
   }
 });
+it("mutation evidence is a read-only disk artifact rather than a production protection toggle", async () => {
+  const s = await createService();
+  try {
+    const r = await request(s.app).get("/api/report");
+    expect(r.status).toBe(200);
+    expect(r.body.controls).toHaveLength(6);
+    expect(r.body.scope).toContain("no arbitrary URLs");
+    expect(
+      (await request(s.app).post("/api/disable").send({ control: "JWT" }))
+        .status,
+    ).toBe(404);
+  } finally {
+    await s.dispose();
+  }
+});
