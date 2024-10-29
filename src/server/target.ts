@@ -135,3 +135,49 @@ export function createTarget(
     next();
   });
   function unsafe(v: unknown, depth = 0): boolean {
+    if (depth > 16) return true;
+    if (v && typeof v === "object")
+      return Object.keys(v).some(
+        (k) =>
+          ["__proto__", "prototype", "constructor"].includes(k) ||
+          unsafe((v as any)[k], depth + 1),
+      );
+    return false;
+  }
+  app.post("/receipts", (req, res) => {
+    if (options.disable !== "PROTOTYPE" && unsafe(req.body)) {
+      res.status(400).json({ error: "UNSAFE_OBJECT" });
+      return;
+    }
+    const parsed = z
+      .object({
+        amount: z.number().int().min(1).max(1000000),
+        memo: z.string().max(160).optional(),
+        details: z.record(z.string(), z.unknown()).optional(),
+      })
+      .strict()
+      .safeParse(req.body);
+    if (options.disable !== "SCHEMA" && !parsed.success) {
+      res.status(400).json({ error: "VALIDATION_ERROR" });
+      return;
+    }
+    res
+      .status(201)
+      .json({
+        recorded: true,
+        actor: res.locals.actor,
+        amount: req.body.amount,
+      });
+  });
+  app.use((error: any, _req: Request, res: Response, _next: NextFunction) => {
+    res
+      .status(error.type === "entity.too.large" ? 413 : 400)
+      .json({
+        error:
+          error.type === "entity.too.large"
+            ? "PAYLOAD_TOO_LARGE"
+            : "INVALID_JSON",
+      });
+  });
+  return { app, token, sign, controls };
+}
