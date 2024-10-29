@@ -83,3 +83,32 @@ it("RATE_LIMIT blocks a burst even with rotating spoofed proxy headers", async (
       (
         await request(t.app)
           .post("/receipts")
+          .set("Authorization", "Bearer " + t.token())
+          .set("X-Forwarded-For", "192.0.2." + i)
+          .send({ amount: 1 })
+      ).status,
+    ).toBe(201);
+  const r = await request(t.app)
+    .post("/receipts")
+    .set("Authorization", "Bearer " + t.token())
+    .send({ amount: 1 });
+  expect(r.status).toBe(429);
+  expect(Number(r.headers["retry-after"])).toBeGreaterThan(0);
+});
+it("SCHEMA rejects extra authority fields, invalid amounts and malformed shapes", async () => {
+  for (const body of [
+    { amount: 1, owner: "admin" },
+    { amount: -1 },
+    { amount: "100" },
+  ]) {
+    const t = fixture();
+    expect(
+      (
+        await request(t.app)
+          .post("/receipts")
+          .set("Authorization", "Bearer " + t.token())
+          .send(body)
+      ).status,
+    ).toBe(400);
+  }
+});
