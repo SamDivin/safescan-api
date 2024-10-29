@@ -26,3 +26,32 @@ it("JWT rejects forged signatures, unsigned algorithms and expired/wrong-audienc
               )
             : t.sign({
                 sub: "sam",
+                iss: "safescan-fixture",
+                aud: type === "audience" ? "different" : "receipt-api",
+                exp: type === "expired" ? 1 : 9999999999,
+              });
+    expect(
+      (
+        await request(t.app)
+          .post("/receipts")
+          .set("Authorization", "Bearer " + token)
+          .send({ amount: 1 })
+      ).status,
+    ).toBe(401);
+  }
+});
+it("CSRF rejects cross-origin cookie mutations and missing intent headers", async () => {
+  for (const origin of ["https://attacker.example", null]) {
+    const t = fixture();
+    let req = request(t.app)
+      .post("/receipts")
+      .set("Cookie", "fixture_session=" + t.token());
+    if (origin) req = req.set("Origin", origin);
+    expect((await req.send({ amount: 1 })).status).toBe(403);
+  }
+});
+it("BODY_LIMIT rejects an oversized JSON bomb before business logic", async () => {
+  const t = fixture();
+  expect(
+    (
+      await request(t.app)
