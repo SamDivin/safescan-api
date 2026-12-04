@@ -1,5 +1,7 @@
 # SafeScan API
 
+> **Current repository status:** Public personal repository [SamDivin/safescan-api](https://github.com/SamDivin/safescan-api). [Publication and timeline provenance](docs/PUBLICATION.md). Earlier pending-publication notes below are retained local-handover snapshots, superseded by this record.
+
 **Break the guard. Prove the alarm. Security regression tests that demonstrate they can detect a missing protection.**
 
 TypeScript · Vitest · Supertest · Next.js · GitHub Actions  
@@ -70,4 +72,4 @@ The fixture contains no real financial data or external account. Its in-process 
 
 ## Project context
 
-Part of my retrospective Engineering Progression portfolio. October 2024 is a curriculum position, not a claim of historical implementation. Planned **public** personal repository `SamDivin/safescan-api`; publication awaits authentication. Supplied CI is not a fake success badge. Detailed deployment limits remain in the operations guide.
+Part of my retrospective Engineering Progression portfolio. October 2024 is a curriculum position, not a claim of historical implementation. Planned **public** personal repository `SamDivin/safescan-api`; see the [publication record](docs/PUBLICATION.md). Supplied CI is not a fake success badge. Detailed deployment limits remain in the operations guide.
