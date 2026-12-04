@@ -18,4 +18,4 @@
 
 ## Remaining acceptance gates
 
-Native hardware-backed storage/biometric/device sync, executed Docker/Compose, fresh-human onboarding, production identity, TLS/secrets, reviewed migrations/runtime privileges, backups/recovery/retention and independent security/load review remain open as applicable. No remote publication or CI success is claimed.
+Native hardware-backed storage/biometric/device sync, executed Docker/Compose, fresh-human onboarding, production identity, TLS/secrets, reviewed migrations/runtime privileges, backups/recovery/retention and independent security/load review remain open as applicable. Remote source publication is verified in PUBLICATION.md; no remote CI success is inferred from local results.
